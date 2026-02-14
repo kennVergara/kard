@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Valentine</title>
+    
+</head>
+<body id="body">
+    <div id="parentDiv">
+        <div>
+            <h1 id="h1"> Happy Valentine's Day!</h1>
+        </div>
+
+        <div>
+            <p></p>
+        </div>
+        
+        <div class="row">
+            <div id="message1">
+                <p class="par"> To my Dearest Eunice, <br> Today, the 14th of February 2026, marks our second valentine's day together. I just want to let you know that I will always be grateful and proud for what we've built together. As I am writing this message via HTML, I just want to ask you one thing. *click button to reveal hehehehe*</p>
+            </div>
+
+            <div class="picture"> 
+                <img src="kuromi1.gif" id="KnE">
+            </div>
+                
+        </div>
+        <div>
+            <p></p>
+        </div>
+        <div class="smile">
+        <button id="smile" onclick=toggleReveal()>Smile b4 u open</button>
+        <div class="popup">
+        <button class="close-btn" onclick="closePopup()">×</button>
+        <p id="hiddenText">
+             Will you be my valentine? 
+        </p>
+        <button class="yes" onclick="showYesPopup()"> YES!!! </button>
+        <button class="no"> No </button>
+        </div>
+        </div>
+        <div class="yes-popup" id="yesPopup">
+        <button class="close-btn" onclick="closeYesPopup()">×</button>
+        <p>YAYYYYY!!! I LOVE YOUUUU</p>
+        <div class="eunicenme">
+            <img src="Kenn&Eunice.jpg" alt="eunicenme">
+        </div>
+        </div>
+    </div>  
+</body>
+
+<script>
+function toggleReveal() {
+    var popup = document.querySelector(".popup");
+
+    if (popup.style.display === "none" || popup.style.display === "") {
+        popup.style.display = "flex";
+    } else {
+        popup.style.display = "none";
+    }
+}
+
+function closePopup() {
+    document.querySelector(".popup").style.display = "none";
+}
+
+// Yes 
+function showYesPopup() {
+    document.getElementById("yesPopup").style.display = "flex";
+    document.querySelector(".popup").style.display = "none"; 
+}
+
+function closeYesPopup() {
+    document.getElementById("yesPopup").style.display = "none";
+}
+
+// No
+const noButton = document.querySelector(".no");
+const popup = document.querySelector(".popup");
+
+noButton.addEventListener("mouseover", function() {
+
+    
+    noButton.style.position = "absolute";
+
+    const popupRect = popup.getBoundingClientRect();
+
+    const maxX = popupRect.width - noButton.offsetWidth;
+    const maxY = popupRect.height - noButton.offsetHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noButton.style.left = randomX + "px";
+    noButton.style.top = randomY + "px";
+});
+</script>
+
+
+
+</html>
